@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Gun | Help Center</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #19221e;
+  line-height: 1.6;
+}
+
+header {
+  background: #111c17;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.brand span { color: #a6f34b; }
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  background: radial-gradient(
+    ellipse at top right,
+    #345c20,
+    #111c17 65%
+  );
+  color: white;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -1.5px;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  color: #c5d4c9;
+  margin-bottom: 28px;
+}
+
+#search {
+  width: 100%;
+  max-width: 600px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 16px;
+  background: white;
+  color: #19221e;
+}
+
+#search:focus {
+  outline: 3px solid #a6f34b;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 40px 24px 70px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.category {
+  background: white;
+  border: 1px solid #dce4dd;
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.category:hover {
+  border-color: #7ebf39;
+}
+
+.category h3 {
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.category p {
+  color: #52635a;
+  font-size: 14px;
+}
+
+details {
+  border-top: 1px solid #e6ece7;
+  padding: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+summary:hover { color: #397d20; }
+
+footer {
+  border-top: 1px solid #dce4dd;
+  padding: 30px 24px;
+  text-align: center;
+  color: #52635a;
+  font-size: 13px;
+}
+
+[hidden] { display: none !important; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <span>PORTAL</span> GUN
+  </div>
+  <a href="#articles">Help Center</a>
+</header>
+
+<section class="hero">
+  <h1>How can we help?</h1>
+  <p>Support across every dimension.</p>
+  <input id="search" type="search"
+    placeholder="Search for answers..."
+    aria-label="Search help articles">
+</section>
+
+<main id="articles">
+
+  <h2>Browse by category</h2>
+  <p id="results" role="status"></p>
+
+  <div class="categories">
+
+    <section class="category">
+      <h3>Getting Started</h3>
+      <p>Everything you need for your first interdimensional journey.</p>
+      <details>
+        <summary>Setting up your Portal Gun</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+    <section class="category">
+      <h3>Troubleshooting</h3>
+      <p>Resolve common technical and dimensional issues.</p>
+      <details>
+        <summary>My portal opened in the wrong dimension</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+    <section class="category">
+      <h3>Portal Fluid</h3>
+      <p>Fluid levels, replacements and compatibility.</p>
+      <details>
+        <summary>Replacing your portal fluid</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+    <section class="category">
+      <h3>Safety &amp; Security</h3>
+      <p>Keep yourself and your device protected.</p>
+      <details>
+        <summary>Reporting a lost or stolen Portal Gun</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+    <section class="category">
+      <h3>Maintenance</h3>
+      <p>Keep your Portal Gun operating correctly.</p>
+      <details>
+        <summary>Resetting dimensional coordinates</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+    <section class="category">
+      <h3>Warranty &amp; Returns</h3>
+      <p>Learn about coverage and replacement options.</p>
+      <details>
+        <summary>Does my warranty cover dimensional damage?</summary>
+        <p>Article coming soon.</p>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>Created by Shayn Alm | Knowledge Management Portfolio</p>
+  <p>An unofficial, fictional fan project inspired by Rick and Morty.
+    Not affiliated with its creators or rights holders.</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const categories = document.querySelectorAll(".category");
+const results = document.getElementById("results");
+
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase().trim();
+  let count = 0;
+
+  categories.forEach(category => {
+    const match = category.textContent
+      .toLowerCase().includes(query);
+
+    category.hidden = !match;
+    if (match) count++;
+  });
+
+  results.textContent = query
+    ? count + " matching categories"
+    : "";
+});
+</script>
+
+</body>
+</html>
